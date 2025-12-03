@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>قناة Raft Dev</title>
+
+<style>
+    body {
+        margin: 0;
+        background: #0f0f0f;
+        font-family: "Arial", sans-serif;
+        color: white;
+    }
+
+    /* NAVBAR */
+    nav {
+        background: #1a1a1a;
+        padding: 10px 20px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        position: sticky;
+        top: 0;
+        box-shadow: 0 0 15px #000;
+        z-index: 10;
+        flex-wrap: wrap;
+    }
+
+    .nav-left {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+    }
+
+    .nav-left img {
+        width: 50px;
+        height: 50px;
+        border-radius: 50%;
+        border: 2px solid #ff0000;
+    }
+
+    .nav-left h2 {
+        margin: 0;
+        color: #ff0000;
+    }
+
+    .nav-right a {
+        color: white;
+        margin-left: 15px;
+        text-decoration: none;
+        font-size: 18px;
+        transition: 0.3s;
+    }
+    .nav-right a:hover {
+        color: #ff0000;
+    }
+
+    /* SECTIONS */
+    section {
+        padding: 40px 20px;
+        display: none;
+        animation: fade 0.7s;
+    }
+
+    @keyframes fade {
+        from {opacity: 0; transform: translateY(20px);}
+        to {opacity: 1; transform: translateY(0);}
+    }
+
+    .show {
+        display: block;
+    }
+
+    /* HOME */
+    .center {
+        text-align: center;
+    }
+    .profile {
+        width: 150px;
+        border-radius: 50%;
+        border: 4px solid #ff0000;
+        margin-bottom: 15px;
+    }
+    .yt-btn {
+        background: #ff0000;
+        padding: 12px 25px;
+        color: white;
+        border: none;
+        border-radius: 12px;
+        font-size: 18px;
+        cursor: pointer;
+        transition: 0.3s;
+    }
+    .yt-btn:hover {
+        background: #cc0000;
+    }
+
+    /* VIDEO GRID */
+    .video-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+        gap: 20px;
+        padding: 20px;
+    }
+
+    .thumb-box {
+        position: relative;
+        overflow: hidden;
+        border-radius: 14px;
+        cursor: pointer;
+        box-shadow: 0 0 15px #000;
+    }
+
+    .thumb-box img {
+        width: 100%;
+        display: block;
+        transition: 0.3s ease;
+    }
+
+    .thumb-box iframe {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        border: none;
+        opacity: 0;
+        transition: 0.4s ease;
+        pointer-events: none;
+    }
+
+    .thumb-box:hover img {
+        filter: blur(4px) brightness(0.5);
+    }
+    .thumb-box:hover iframe {
+        opacity: 1;
+    }
+
+    /* PROJECTS GRID */
+    .projects-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+        gap: 20px;
+        padding: 20px;
+    }
+
+    .project-box {
+        background: #1a1a1a;
+        border-radius: 14px;
+        box-shadow: 0 0 15px #000;
+        text-align: center;
+        padding: 15px;
+        transition: 0.3s;
+    }
+
+    .project-box img {
+        width: 100%;
+        border-radius: 12px;
+        margin-bottom: 10px;
+    }
+
+    .project-box h3 {
+        margin: 10px 0;
+        color: #ff0000;
+    }
+
+    .project-box a {
+        text-decoration: none;
+        color: white;
+        background: #ff0000;
+        padding: 8px 12px;
+        border-radius: 8px;
+        display: inline-block;
+        transition: 0.3s;
+    }
+
+    .project-box a:hover {
+        background: #cc0000;
+    }
+
+    /* ABOUT */
+    .about-box {
+        max-width: 700px;
+        margin: auto;
+        background: #1a1a1a;
+        padding: 20px;
+        border-radius: 20px;
+        box-shadow: 0 0 20px #000;
+        line-height: 2;
+    }
+
+    /* CONTACT */
+    .contact-box {
+        max-width: 600px;
+        margin: auto;
+        padding: 20px;
+        background: #1a1a1a;
+        border-radius: 20px;
+        box-shadow: 0 0 20px #000;
+    }
+    input, textarea {
+        width: 100%;
+        margin-top: 10px;
+        padding: 12px;
+        border-radius: 10px;
+        border: none;
+        outline: none;
+        font-size: 16px;
+    }
+    button {
+        margin-top: 15px;
+        width: 100%;
+        background: #ff0000;
+        color: white;
+        border: none;
+        padding: 12px;
+        border-radius: 12px;
+        font-size: 18px;
+        cursor: pointer;
+    }
+
+    @media (max-width: 600px) {
+        .projects-grid, .video-grid {
+            grid-template-columns: 1fr;
+        }
+        nav {
+            flex-direction: column;
+            gap: 10px;
+        }
+        .nav-right {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 10px;
+        }
+    }
+</style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<nav>
+    <div class="nav-left">
+        <img src="https://yt3.googleusercontent.com/ytc/APkrFKYp80U0dK9zgnkeVYx9G6r5c_o-PI38MyZFcJfxTg=s176-c-k-c0x00ffffff-no-rj" alt="صورة القناة">
+        <h2>Raft Dev</h2>
+    </div>
+    <div class="nav-right">
+        <a href="#" onclick="showPage('home')">الرئيسية</a>
+        <a href="#" onclick="showPage('videos')">الفيديوهات</a>
+        <a href="#" onclick="showPage('projects')">المشاريع</a>
+        <a href="#" onclick="showPage('about')">من أنا</a>
+        <a href="#" onclick="showPage('contact')">تواصل</a>
+    </div>
+</nav>
+
+<!-- HOME -->
+<section id="home" class="show center">
+    <img class="profile" src="https://yt3.googleusercontent.com/ytc/APkrFKYp80U0dK9zgnkeVYx9G6r5c_o-PI38MyZFcJfxTg=s176-c-k-c0x00ffffff-no-rj" alt="">
+    <h1>مرحبًا بكم في موقع قناة Raft Dev</h1>
+    <p>أصنع محتوى عن تطوير الألعاب – تعلم معي خطوة بخطوة! 🎮🔥</p>
+    <button class="yt-btn" onclick="window.open('https://www.youtube.com/@raft_Dev')">زيارة القناة</button>
+</section>
+
+<!-- VIDEOS -->
+<section id="videos">
+    <h2 class="center">آخر الفيديوهات</h2>
+    <div class="video-grid">
+        <!-- إضافة الفيديوهات بنفس الطريقة -->
+        <div class="thumb-box">
+            <img src="https://img.youtube.com/vi/oENv9hNXzDc/maxresdefault.jpg">
+            <iframe src="https://www.youtube.com/embed/oENv9hNXzDc" allowfullscreen></iframe>
+        </div>
+        <div class="thumb-box">
+            <img src="https://img.youtube.com/vi/SLKvFD89b6I/maxresdefault.jpg">
+            <iframe src="https://www.youtube.com/embed/SLKvFD89b6I" allowfullscreen></iframe>
+        </div>
+        <div class="thumb-box">
+            <img src="https://img.youtube.com/vi/C41xjW_cBrs/maxresdefault.jpg">
+            <iframe src="https://www.youtube.com/embed/C41xjW_cBrs" allowfullscreen></iframe>
+        </div>
+        <div class="thumb-box">
+            <img src="https://img.youtube.com/vi/ssR3bMlWLXk/maxresdefault.jpg">
+            <iframe src="https://www.youtube.com/embed/ssR3bMlWLXk" allowfullscreen></iframe>
+        </div>
+        <div class="thumb-box">
+            <img src="https://img.youtube.com/vi/ouydhr95TdQ/maxresdefault.jpg">
+            <iframe src="https://www.youtube.com/embed/ouydhr95TdQ" allowfullscreen></iframe>
+        </div>
+        <div class="thumb-box">
+            <img src="https://img.youtube.com/vi/VTF8FWgxV7s/maxresdefault.jpg">
+            <iframe src="https://www.youtube.com/embed/VTF8FWgxV7s" allowfullscreen></iframe>
+        </div>
+        <div class="thumb-box">
+            <img src="https://img.youtube.com/vi/kHpZDlpEJBY/maxresdefault.jpg">
+            <iframe src="https://www.youtube.com/embed/kHpZDlpEJBY" allowfullscreen></iframe>
+        </div>
+        <div class="thumb-box">
+            <img src="https://img.youtube.com/vi/N0u4TkObIs4/maxresdefault.jpg">
+            <iframe src="https://www.youtube.com/embed/N0u4TkObIs4" allowfullscreen></iframe>
+        </div>
+        <div class="thumb-box">
+            <img src="https://img.youtube.com/vi/HMcMFeakzbM/maxresdefault.jpg">
+            <iframe src="https://www.youtube.com/embed/HMcMFeakzbM" allowfullscreen></iframe>
+        </div>
+    </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects">
+    <h2 class="center">مشاريعي</h2>
+    <div class="projects-grid">
+        <div class="project-box">
+            <img src="https://j.top4top.io/p_36241vlvf1.png" alt="Knight Dash">
+            <h3>Knight Dash</h3>
+            <a href="https://abde-kebaili2014.itch.io/knight-dash55" target="_blank">زيارة المشروع</a>
+        </div>
+        <!-- يمكن إضافة المزيد من المشاريع هنا -->
+    </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+    <div class="about-box">
+        <h2>من أنا</h2>
+        <p>
+            مرحبًا! أنا صاحب قناة <strong>Raft Dev</strong>.  
+            أحب تطوير الألعاب وبرمجة الشخصيات – وأشاركك كل ما أتعلمه خطوة بخطوة.  
+            هدفي هو مساعدتك في صنع لعبتك الأولى حتى لو كنت مبتدئ بالكامل!  
+        </p>
+    </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+    <div class="contact-box">
+        <h2>تواصل معي</h2>
+        <input type="text" placeholder="اسمك">
+        <input type="email" placeholder="بريدك الإلكتروني">
+        <textarea rows="5" placeholder="رسالتك"></textarea>
+        <button>إرسال</button>
+    </div>
+</section>
+
+<script>
+    function showPage(pageId) {
+        document.querySelectorAll("section").forEach(sec => sec.classList.remove("show"));
+        document.getElementById(pageId).classList.add("show");
+        window.scrollTo(0, 0);
+    }
+</script>
+
+</body>
+</html>
